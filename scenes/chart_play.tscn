@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6371ov5lp465"]
+
+[ext_resource type="PackedScene" uid="uid://bv7sopruik5gs" path="res://scenes/falling_note.tscn" id="1_whg6g"]
+[ext_resource type="Texture2D" uid="uid://b4d30d65so14p" path="res://icon.svg" id="2_dkb2b"]
+
+[node name="FallingNote" type="Node2D" unique_id=1500971800]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=674627677]
+anchor_mode = 0
+
+[node name="FallingNote" parent="." unique_id=732904432 instance=ExtResource("1_whg6g")]
+position = Vector2(485, 567)
+
+[node name="FallingNote2" parent="." unique_id=1831400293 instance=ExtResource("1_whg6g")]
+position = Vector2(654, 567)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=567809454]
+position = Vector2(76, 73)
+texture = ExtResource("2_dkb2b")
