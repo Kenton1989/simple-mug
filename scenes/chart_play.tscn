@@ -1,19 +1,52 @@
 [gd_scene format=3 uid="uid://c6371ov5lp465"]
 
-[ext_resource type="PackedScene" uid="uid://bv7sopruik5gs" path="res://scenes/falling_note.tscn" id="1_whg6g"]
-[ext_resource type="Texture2D" uid="uid://b4d30d65so14p" path="res://icon.svg" id="2_dkb2b"]
+[ext_resource type="Script" uid="uid://djwfvq4bta1aj" path="res://scenes/chart_play.gd" id="1_qpdqq"]
+[ext_resource type="JSON" path="res://charts/test-fable/Fable.json" id="2_qpdqq"]
+[ext_resource type="AudioStream" uid="uid://dtcuuqk2j1fqh" path="res://charts/test-fable/2-18 Fable.mp3" id="3_38p0a"]
+[ext_resource type="PackedScene" uid="uid://bub0milo4jgbx" path="res://scenes/note_track.tscn" id="3_m7pbm"]
+[ext_resource type="Texture2D" uid="uid://b1y01vgdxe8kx" path="res://charts/test-fable/fable.jpg" id="3_qpdqq"]
 
-[node name="FallingNote" type="Node2D" unique_id=1500971800]
+[node name="ChartPlay" type="Node2D" unique_id=1500971800]
+script = ExtResource("1_qpdqq")
+chart_file_json = ExtResource("2_qpdqq")
+
+[node name="MusicCover" type="Sprite2D" parent="." unique_id=1063247306]
+modulate = Color(0.2592937, 0.2592937, 0.2592937, 1)
+z_index = -1
+position = Vector2(574.0161, 352.00003)
+scale = Vector2(1.2373333, 1.2373333)
+texture = ExtResource("3_qpdqq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=674627677]
 anchor_mode = 0
 
-[node name="FallingNote" parent="." unique_id=732904432 instance=ExtResource("1_whg6g")]
-position = Vector2(485, 567)
+[node name="MusicAudio" type="AudioStreamPlayer2D" parent="." unique_id=1117548182]
+position = Vector2(577, 322)
+stream = ExtResource("3_38p0a")
 
-[node name="FallingNote2" parent="." unique_id=1831400293 instance=ExtResource("1_whg6g")]
-position = Vector2(654, 567)
+[node name="NoteTracks" type="Node" parent="." unique_id=684276701]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=567809454]
-position = Vector2(76, 73)
-texture = ExtResource("2_dkb2b")
+[node name="Track1" parent="NoteTracks" unique_id=415341731 instance=ExtResource("3_m7pbm")]
+position = Vector2(152, 0)
+scale = Vector2(2, 2.185)
+
+[node name="Track2" parent="NoteTracks" unique_id=404880034 instance=ExtResource("3_m7pbm")]
+position = Vector2(376, 0)
+scale = Vector2(2, 2.185)
+
+[node name="Track3" parent="NoteTracks" unique_id=1172576694 instance=ExtResource("3_m7pbm")]
+position = Vector2(600, 0)
+scale = Vector2(2, 2.185)
+
+[node name="Track4" parent="NoteTracks" unique_id=995881339 instance=ExtResource("3_m7pbm")]
+position = Vector2(824, 0)
+scale = Vector2(2, 2.185)
+
+[node name="Nodes" type="Node" parent="." unique_id=1002827359]
+
+[node name="StartButton" type="Button" parent="." unique_id=1639586363]
+offset_left = 28.0
+offset_top = 21.0
+offset_right = 128.0
+offset_bottom = 96.0
+text = "start"

@@ -15,6 +15,10 @@ run/main_scene="uid://c6371ov5lp465"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DataLoader="*uid://dlqv488uaarou"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -51,3 +55,4 @@ key4={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.06469653, 0.064696535, 0.0646965, 1)

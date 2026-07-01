@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bv7sopruik5gs"]
 
+[ext_resource type="Script" uid="uid://dykyoellpkomk" path="res://scenes/falling_note.gd" id="1_kbfja"]
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_bshp5"]
-a = Vector2(-50, 0)
-b = Vector2(50, 0)
+b = Vector2(100, 0)
 
 [sub_resource type="Gradient" id="Gradient_2ufa3"]
 colors = PackedColorArray(0.08582423, 0.360207, 0.5133137, 1, 0.6268004, 0.749006, 1, 1)
@@ -11,11 +12,13 @@ colors = PackedColorArray(0.08582423, 0.360207, 0.5133137, 1, 0.6268004, 0.74900
 gradient = SubResource("Gradient_2ufa3")
 
 [node name="FallingNote" type="Area2D" unique_id=732904432]
+script = ExtResource("1_kbfja")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1352394774]
 shape = SubResource("SegmentShape2D_bshp5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=64947804]
+position = Vector2(50, 0)
 rotation = -1.5707964
-scale = Vector2(0.1, 101)
+scale = Vector2(0.1, 100)
 texture = SubResource("GradientTexture1D_ttmh3")

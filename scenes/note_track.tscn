@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bub0milo4jgbx"]
+
+[ext_resource type="Script" uid="uid://bktbikwm06ebv" path="res://scenes/note_track.gd" id="1_kmsaf"]
+
+[sub_resource type="Gradient" id="Gradient_mxwii"]
+colors = PackedColorArray(0.38928655, 0.38928664, 0.38928658, 1, 0.080783345, 0.080783345, 0.080783345, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kmsaf"]
+gradient = SubResource("Gradient_mxwii")
+
+[sub_resource type="Gradient" id="Gradient_kmsaf"]
+colors = PackedColorArray(0.0757929, 0.30638027, 0.32432163, 1, 2.4787337e-06, 0.4476068, 0.33087394, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o2bc8"]
+gradient = SubResource("Gradient_kmsaf")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjax4"]
+size = Vector2(100, 40)
+
+[node name="NoteTrack" type="Node2D" unique_id=415341731]
+script = ExtResource("1_kmsaf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1661914419]
+position = Vector2(50, 128)
+rotation = 1.5707964
+scale = Vector2(1, 100)
+texture = SubResource("GradientTexture1D_kmsaf")
+
+[node name="JudgeArea" type="Area2D" parent="." unique_id=1743507436]
+
+[node name="Sprite2D" type="Sprite2D" parent="JudgeArea" unique_id=9705261]
+position = Vector2(50, 276)
+rotation = -1.5707964
+scale = Vector2(0.156, 100)
+texture = SubResource("GradientTexture1D_o2bc8")
+
+[node name="JudgeAreaCollisionShape" type="CollisionShape2D" parent="JudgeArea" unique_id=2109051435]
+position = Vector2(50, 276)
+shape = SubResource("RectangleShape2D_xjax4")
+debug_color = Color(0.9604005, 0, 0.5189599, 0.41960785)
+
+[node name="NoteContainer" type="Node2D" parent="." unique_id=604262281]
